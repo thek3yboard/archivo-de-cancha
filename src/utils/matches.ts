@@ -48,13 +48,24 @@ export function outcomeFor(match: Match, side: Side) {
   return diff > 0 ? 'Victoria' : diff < 0 ? 'Derrota' : 'Empate';
 }
 
+export function videoWindowName(matchId: string) {
+  return 'archivo-video-' + matchId;
+}
+
 export function openVideo(match: Match, event?: MatchEvent) {
   const params = new URLSearchParams({ match: match.id });
   if (event) params.set('event', event.id);
   const url = new URL(window.location.href);
   url.hash = 'video?' + params;
-  const windowName = 'archivo-video-' + match.id;
-  const child = window.open(url, windowName, 'popup,width=1120,height=790');
-  child?.focus();
-  if (!child) window.open(url, '_blank');
+
+  try {
+    const child = window.open(url.href, videoWindowName(match.id), 'popup,width=1120,height=790');
+    if (child && !child.closed) {
+      child.focus();
+      return;
+    }
+  } catch {
+    // Some browsers block window creation or prevent the new window from receiving focus.
+  }
+  window.location.hash = url.hash;
 }

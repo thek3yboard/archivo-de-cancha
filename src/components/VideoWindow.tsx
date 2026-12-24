@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePartUrl, useVideoSource } from '../hooks/useVideoSource';
 import { completeCatalogRecording } from '../services/videoService';
 import type { Match, MatchEvent, VideoPoint } from '../types';
-import { eventLabels, formatClock, matchMinute, periodLabels } from '../utils/matches';
+import { eventLabels, formatClock, matchMinute, periodLabels, videoWindowName } from '../utils/matches';
 import { locateVideo } from '../utils/video';
 import { VideoSettings } from './VideoSettings';
 
@@ -90,8 +90,8 @@ export function VideoWindow({ match, event }: { match: Match; event?: MatchEvent
   }
 
   function back() {
-    if (window.opener) window.close();
-    else window.location.hash = '';
+    if (window.name === videoWindowName(match.id) && window.opener) window.close();
+    if (!window.closed) window.location.hash = '';
   }
 
   return <main className="video-page">
