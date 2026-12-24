@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 
 const base = 'https://raw.githubusercontent.com/hudl/open-data/master/data/';
 const translation = new Map(Object.entries({
@@ -21,6 +21,7 @@ const translation = new Map(Object.entries({
   Nigeria: ['Nigeria', '🇳🇬'], Iceland: ['Islandia', '🇮🇸'], Egypt: ['Egipto', '🇪🇬'],
   'Northern Ireland': ['Irlanda del Norte', '🇬🇧'], 'Soviet Union': ['Unión Soviética', ''],
   'Republic of Ireland': ['Irlanda', '🇮🇪'], Scotland: ['Escocia', '🏴'],
+  Barcelona: ['FC Barcelona', '🇪🇸'],
   'Boca Juniors': ['Boca Juniors', '🇦🇷'], 'River Plate': ['River Plate', '🇦🇷'],
   'Argentinos Juniors': ['Argentinos Juniors', '🇦🇷'], 'Racing Club': ['Racing Club', '🇦🇷'],
 }));
@@ -138,15 +139,31 @@ function stats(events, homeId) {
 
 const competitions = await json('competitions.json');
 const onlyArgentina = process.argv.includes('--argentina');
-const listings = await Promise.all(packs.filter(pack => !onlyArgentina || pack.club).map(async pack => {
+const onlyExpansion = process.argv.includes('--expand');
+const hostCountries = { 1958: 'Suecia', 1962: 'Chile', 1970: 'México', 1974: 'Alemania Federal' };
+const expansion = competitions.flatMap(edition => {
+  const id = edition.competition_id;
+  const season = edition.season_name;
+  if (id === 11 && /^20/.test(season)) return [{ id, season, competition: 'La Liga', country: 'España', club: true, flag: '🇪🇸' }];
+  if (id === 16) return [{ id, season, competition: 'Liga de Campeones', club: true, format: 'Copa' }];
+  if (id === 43 && hostCountries[season]) return [{ id, season, competition: 'Copa del Mundo', country: hostCountries[season] }];
+  return [];
+});
+const selected = onlyArgentina ? packs.filter(pack => pack.club) : onlyExpansion ? expansion : [...packs, ...expansion];
+const output = 'public/data/matches.json';
+const previous = onlyArgentina || onlyExpansion ? JSON.parse(await readFile(output, 'utf8')) : [];
+const imported = new Set(previous.map(match => match.id));
+const listings = await Promise.all(selected.map(async pack => {
   const edition = competitions.find(item => item.competition_id === pack.id && item.season_name === pack.season);
   if (!edition) throw new Error('Edición ausente: ' + pack.season);
   const matches = await json(`matches/${pack.id}/${edition.season_id}.json`);
   return matches.map(match => ({ match, pack }));
 }));
-const jobs = listings.flat();
+const jobs = listings.flat().filter(({ match }) => !onlyExpansion || !imported.has(String(match.match_id)));
+console.log(jobs.length + ' partidos por importar.');
 const matches = new Array(jobs.length);
 let next = 0;
+let completed = 0;
 await Promise.all(Array.from({ length: 8 }, async () => {
   while (next < jobs.length) {
     const index = next++;
@@ -157,16 +174,18 @@ await Promise.all(Array.from({ length: 8 }, async () => {
       id: String(id), date: match.match_date, season: pack.season.replace('/', '-'), competition: pack.competition,
       stage: stages[match.competition_stage.name] ?? match.competition_stage.name,
       venue: match.stadium?.name, country: pack.country, referee: match.referee?.name,
-      scope: pack.club ? 'Clubes' : 'Selecciones', category: 'Absoluta', format: pack.club ? 'Liga' : 'Torneo',
-      division: pack.club ? 'Primera' : undefined,
-      home: team(match.home_team, events, lineups, pack.club ? '🇦🇷' : ''), away: team(match.away_team, events, lineups, pack.club ? '🇦🇷' : ''),
+      scope: pack.club ? 'Clubes' : 'Selecciones', category: 'Absoluta', format: pack.format ?? (pack.club ? 'Liga' : 'Torneo'),
+      division: pack.club && !pack.format ? 'Primera' : undefined,
+      home: team(match.home_team, events, lineups, pack.flag ?? (pack.country === 'Argentina' ? '🇦🇷' : '')),
+      away: team(match.away_team, events, lineups, pack.flag ?? (pack.country === 'Argentina' ? '🇦🇷' : '')),
       score: [match.home_score, match.away_score], events: processEvents(events, match.home_team.home_team_id, lineups),
       stats: stats(events, match.home_team.home_team_id), source: 'statsbomb',
     };
+    if (++completed % 50 === 0) console.log(completed + ' de ' + jobs.length + ' fichas listas.');
   }
 }));
 await mkdir('public/data', { recursive: true });
-const previous = onlyArgentina ? JSON.parse(await readFile('public/data/matches.json', 'utf8')) : [];
 const merged = [...new Map([...previous, ...matches].map(match => [match.id, match])).values()];
-await writeFile('public/data/matches.json', JSON.stringify(merged) + '\n');
+await writeFile(output + '.tmp', JSON.stringify(merged) + '\n');
+await rename(output + '.tmp', output);
 console.log(`${matches.length} partidos importados; ${merged.length} con eventos en el catálogo.`);
