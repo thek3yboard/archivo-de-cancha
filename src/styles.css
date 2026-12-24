@@ -252,7 +252,10 @@ tbody th { font-weight: 650; }
 .video-header .icon-button { color: #dceddc; }
 .video-header .icon-button:hover { background: #34483c; }
 .video-shell { padding: 10px 12px 25px; width: min(100%, 1130px); margin: 0 auto; }
-.video-shell > video { display: block; width: 100%; height: auto; max-height: min(65dvh, 650px); margin: 0 auto; background: #060a08; }
+.video-player > video { display: block; width: 100%; height: auto; max-height: min(65dvh, 650px); margin: 0 auto; background: #060a08; }
+.video-player:fullscreen { display: flex; flex-direction: column; background: #060a08; }
+.video-player:fullscreen > video { flex: 1 1 0; min-height: 0; max-height: none; object-fit: contain; }
+.video-player:fullscreen .player-controls { flex: none; border-radius: 0; }
 .video-placeholder { display: grid; gap: 13px; justify-items: center; align-content: center; text-align: center; aspect-ratio: 3.5; min-height: 125px; background: #182720; border: 1px dashed #415c4e; border-radius: 7px; }
 .video-placeholder svg { color: #a7c7aa; }
 .player-controls { padding: 8px 10px; background: #20332a; border: 1px solid #354b3d; border-radius: 0 0 7px 7px; }

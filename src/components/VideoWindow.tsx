@@ -10,6 +10,7 @@ import { VideoSettings } from './VideoSettings';
 export function VideoWindow({ match, event }: { match: Match; event?: MatchEvent }) {
   const { source, save, updateDuration, addFiles } = useVideoSource(match);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const playerRef = useRef<HTMLDivElement>(null);
   const playNext = useRef(false);
   const pending = useRef<VideoPoint | undefined>(undefined);
   const [settings, setSettings] = useState(!source.parts.length);
@@ -81,6 +82,13 @@ export function VideoWindow({ match, event }: { match: Match; event?: MatchEvent
     else video.pause();
   }
 
+  function toggleFullscreen() {
+    const player = playerRef.current;
+    if (!player) return;
+    const request = document.fullscreenElement === player ? document.exitFullscreen() : player.requestFullscreen();
+    void request.catch(() => undefined);
+  }
+
   function back() {
     if (window.opener) window.close();
     else window.location.hash = '';
@@ -104,61 +112,63 @@ export function VideoWindow({ match, event }: { match: Match; event?: MatchEvent
         </button>}
         <button className="small-button" disabled={index >= source.parts.length - 1} onClick={() => switchPart(source.parts[index + 1].id)}>Siguiente <ChevronRight size={15} /></button>
       </div>}
-      {url && part ? <video key={part.id + ':' + url + ':' + retry} ref={videoRef} src={url} controls playsInline preload="metadata"
-        onLoadedMetadata={load => {
-          const video = load.currentTarget;
-          setDuration(video.duration); setPlaybackError('');
-          updateDuration(part.id, video.duration);
-          video.volume = volume; video.playbackRate = rate;
-          if (pending.current?.partId === part.id) {
-            const target = pending.current.seconds;
-            pending.current = undefined;
-            if (target < video.duration) video.currentTime = target;
-            else setPlaybackError('El timestamp queda fuera de esta parte.');
-          }
-          if (playNext.current) {
-            playNext.current = false;
-            void video.play().catch(() => setPlaying(false));
-          }
-        }}
-        onEnded={() => {
-          const next = source.parts[index + 1];
-          if (next) switchPart(next.id, 0, true);
-          else setPlaying(false);
-        }}
-        onTimeUpdate={change => setTime(change.currentTarget.currentTime)}
-        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
-        onVolumeChange={change => setVolume(change.currentTarget.volume)}
-        onRateChange={change => setRate(change.currentTarget.playbackRate)}
-        onError={() => setPlaybackError('No se pudo reproducir esta parte. Comprobá la URL o elegí otro archivo.')} />
-        : <div className="video-placeholder"><Film size={34} /><strong>{part ? 'Cargando parte…' : 'Vinculá una grabación para reproducir el partido'}</strong></div>}
-      {url && <div className="player-controls">
-        <div className="video-scrubber">
-          <div className="video-markers">{usableDuration > 0 && markers.map(item => {
-            const point = locateVideo(item, source);
-            return point && point.partId === part?.id && point.seconds < usableDuration && <button key={item.id}
-              className={'video-marker ' + item.type} style={{ left: point.seconds / usableDuration * 100 + '%' }}
-              title={matchMinute(item) + ' · ' + item.player} aria-label={matchMinute(item) + ' ' + item.player} onClick={() => selectEvent(item)} />;
-          })}</div>
-          <input type="range" aria-label="Posición de video" min={0} max={usableDuration || 1} step={0.1} value={Math.min(time, usableDuration)} disabled={!usableDuration}
-            onChange={change => jump(change.target.valueAsNumber)} />
-        </div>
-        <div className="player-buttons">
-          <button aria-label="Retroceder 10 segundos" onClick={() => jump(time - 10)}><SkipBack size={17} /></button>
-          <button aria-label="Retroceder 5 segundos" onClick={() => jump(time - 5)}><ChevronLeft size={17} />5</button>
-          <button aria-label={playing ? 'Pausar' : 'Reproducir'} onClick={togglePlayback}>{playing ? <Pause size={18} /> : <Play size={18} />}</button>
-          <button aria-label="Avanzar 5 segundos" onClick={() => jump(time + 5)}>5<ChevronRight size={17} /></button>
-          <button aria-label="Avanzar 10 segundos" onClick={() => jump(time + 10)}><SkipForward size={17} /></button>
-          <span className="video-time">{formatClock(time)} / {formatClock(duration)}</span>
-          <label className="video-shots"><input type="checkbox" checked={showShots} onChange={change => setShowShots(change.target.checked)} /> Ocasiones</label>
-          <select aria-label="Velocidad" value={rate} onChange={change => {
-            setRate(Number(change.target.value)); if (videoRef.current) videoRef.current.playbackRate = Number(change.target.value);
-          }}>{[0.5, 0.75, 1, 1.25, 1.5, 2].map(speed => <option key={speed} value={speed}>{speed}×</option>)}</select>
-          <label className="volume"><Volume2 size={16} /><input type="range" min={0} max={1} step={0.05} aria-label="Volumen" value={volume}
-            onChange={change => { if (videoRef.current) videoRef.current.volume = change.target.valueAsNumber; }} /></label>
-          <button aria-label="Pantalla completa" onClick={() => { void videoRef.current?.requestFullscreen().catch(() => undefined); }}><Expand size={16} /></button>
-        </div>
-      </div>}
+      <div className="video-player" ref={playerRef}>
+        {url && part ? <video key={part.id + ':' + url + ':' + retry} ref={videoRef} src={url} playsInline preload="metadata"
+          onLoadedMetadata={load => {
+            const video = load.currentTarget;
+            setDuration(video.duration); setPlaybackError('');
+            updateDuration(part.id, video.duration);
+            video.volume = volume; video.playbackRate = rate;
+            if (pending.current?.partId === part.id) {
+              const target = pending.current.seconds;
+              pending.current = undefined;
+              if (target < video.duration) video.currentTime = target;
+              else setPlaybackError('El timestamp queda fuera de esta parte.');
+            }
+            if (playNext.current) {
+              playNext.current = false;
+              void video.play().catch(() => setPlaying(false));
+            }
+          }}
+          onEnded={() => {
+            const next = source.parts[index + 1];
+            if (next) switchPart(next.id, 0, true);
+            else setPlaying(false);
+          }}
+          onTimeUpdate={change => setTime(change.currentTarget.currentTime)}
+          onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+          onVolumeChange={change => setVolume(change.currentTarget.volume)}
+          onRateChange={change => setRate(change.currentTarget.playbackRate)}
+          onError={() => setPlaybackError('No se pudo reproducir esta parte. Comprobá la URL o elegí otro archivo.')} />
+          : <div className="video-placeholder"><Film size={34} /><strong>{part ? 'Cargando parte…' : 'Vinculá una grabación para reproducir el partido'}</strong></div>}
+        {url && <div className="player-controls">
+          <div className="video-scrubber">
+            <div className="video-markers">{usableDuration > 0 && markers.map(item => {
+              const point = locateVideo(item, source);
+              return point && point.partId === part?.id && point.seconds < usableDuration && <button key={item.id}
+                className={'video-marker ' + item.type} style={{ left: point.seconds / usableDuration * 100 + '%' }}
+                title={matchMinute(item) + ' · ' + item.player} aria-label={matchMinute(item) + ' ' + item.player} onClick={() => selectEvent(item)} />;
+            })}</div>
+            <input type="range" aria-label="Posición de video" min={0} max={usableDuration || 1} step={0.1} value={Math.min(time, usableDuration)} disabled={!usableDuration}
+              onChange={change => jump(change.target.valueAsNumber)} />
+          </div>
+          <div className="player-buttons">
+            <button aria-label="Retroceder 10 segundos" onClick={() => jump(time - 10)}><SkipBack size={17} /></button>
+            <button aria-label="Retroceder 5 segundos" onClick={() => jump(time - 5)}><ChevronLeft size={17} />5</button>
+            <button aria-label={playing ? 'Pausar' : 'Reproducir'} onClick={togglePlayback}>{playing ? <Pause size={18} /> : <Play size={18} />}</button>
+            <button aria-label="Avanzar 5 segundos" onClick={() => jump(time + 5)}>5<ChevronRight size={17} /></button>
+            <button aria-label="Avanzar 10 segundos" onClick={() => jump(time + 10)}><SkipForward size={17} /></button>
+            <span className="video-time">{formatClock(time)} / {formatClock(duration)}</span>
+            <label className="video-shots"><input type="checkbox" checked={showShots} onChange={change => setShowShots(change.target.checked)} /> Ocasiones</label>
+            <select aria-label="Velocidad" value={rate} onChange={change => {
+              setRate(Number(change.target.value)); if (videoRef.current) videoRef.current.playbackRate = Number(change.target.value);
+            }}>{[0.5, 0.75, 1, 1.25, 1.5, 2].map(speed => <option key={speed} value={speed}>{speed}×</option>)}</select>
+            <label className="volume"><Volume2 size={16} /><input type="range" min={0} max={1} step={0.05} aria-label="Volumen" value={volume}
+              onChange={change => { if (videoRef.current) videoRef.current.volume = change.target.valueAsNumber; }} /></label>
+            <button aria-label="Alternar pantalla completa" onClick={toggleFullscreen}><Expand size={16} /></button>
+          </div>
+        </div>}
+      </div>
       {(error || playbackError) && <div className="video-error video-error-actions" role="alert">
         <span>{error || playbackError}</span>
         {playbackError && url && <button className="small-button" onClick={() => {
