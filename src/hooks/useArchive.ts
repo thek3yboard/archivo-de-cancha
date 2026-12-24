@@ -1,7 +1,8 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { getMatches } from '../services/archiveService';
-import { listSavedVideoIds } from '../services/videoService';
-import type { Match } from '../types';
+import { getVideoSource, listSavedVideoIds } from '../services/videoService';
+import type { Match, VideoSource } from '../types';
+import { locateVideo } from '../utils/video';
 import { emptyFilters, matchesFilters, sortMatches } from '../utils/filters';
 import type { FilterKey, SortMode } from '../utils/filters';
 
@@ -35,17 +36,26 @@ export function useArchive() {
       window.removeEventListener('archive-video-change', refresh);
     };
   }, []);
-  const internalVideoIds = useMemo(() => {
+  const videoSources = useMemo(() => {
     // Re-read when another player window saves a source.
     void videoVersion;
     const saved = listSavedVideoIds();
-    return new Set(matches.filter(match => match.videoUrl || match.replay?.parts.length || saved.has(match.id)).map(match => match.id));
+    const sources = new Map<string, VideoSource>();
+    for (const match of matches) {
+      if (!match.videoUrl && !match.replay?.parts.length && !saved.has(match.id)) continue;
+      const source = getVideoSource(match);
+      if (source?.parts.length) sources.set(match.id, source);
+    }
+    return sources;
   }, [matches, videoVersion]);
-  const videoIds = useMemo(() => new Set(matches.filter(match => internalVideoIds.has(match.id) || match.replayPage).map(match => match.id)),
-    [matches, internalVideoIds]);
+  const internalVideoIds = useMemo(() => new Set(videoSources.keys()), [videoSources]);
   const orderedMatches = useMemo(() => sortMatches(matches, sort), [matches, sort]);
   const results = useMemo(() => deferred === emptyFilters || !Object.values(deferred).some(Boolean) ? orderedMatches
-    : orderedMatches.filter(match => matchesFilters(match, deferred, videoIds.has(match.id))), [orderedMatches, deferred, videoIds]);
+    : orderedMatches.filter(match => {
+      const source = videoSources.get(match.id);
+      if (!matchesFilters(match, deferred, Boolean(source))) return false;
+      return !deferred.hasVideoTimestamps || Boolean(source && match.events.some(event => locateVideo(event, source)));
+    }), [orderedMatches, deferred, videoSources]);
   const options = useMemo(() => {
     const unique = (items: string[]) => [...new Set(items.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
     return {
@@ -66,7 +76,7 @@ export function useArchive() {
   }, [matches]);
   const changeFilter = (key: FilterKey, value: string) => setFilters(previous => ({ ...previous, [key]: value }));
   const clear = () => setFilters(emptyFilters);
-  return { matches, results, options, filters, videoIds, internalVideoIds, loading, error, sort, setSort, changeFilter, clear };
+  return { matches, results, options, filters, internalVideoIds, loading, error, sort, setSort, changeFilter, clear };
 }
 
 export type ArchiveOptions = ReturnType<typeof useArchive>['options'];

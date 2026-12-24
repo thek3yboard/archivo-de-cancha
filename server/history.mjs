@@ -8,6 +8,14 @@ export class ServiceError extends Error {
   }
 }
 
+class SeasonPlanError extends ServiceError {
+  constructor(from, to) {
+    super(502, "El plan de API-Football habilita temporadas de " + from + " a " + to + ".");
+    this.from = from;
+    this.to = to;
+  }
+}
+
 function cacheResults(loader) {
   const cache = new Map();
   return (path, params) => {
@@ -97,6 +105,10 @@ export function createHistoryService(token, request = fetch) {
     }
     if (!response.ok) throw new ServiceError(502, 'API-Football rechazó la consulta (' + response.status + ').');
     const data = await response.json();
+    const allowed = String(data.errors?.plan ?? '').match(/from (\d{4}) to (\d{4})/i);
+    if (params.season && allowed && Number(allowed[1]) <= Number(allowed[2])) {
+      throw new SeasonPlanError(Number(allowed[1]), Number(allowed[2]));
+    }
     if (Object.keys(data.errors ?? {}).length) throw new ServiceError(502, 'API-Football limita esta consulta. Revisá la clave, los años habilitados y el cupo del plan.');
     return { rows: data.response ?? [], pages: data.paging?.total ?? 1 };
   });
@@ -122,28 +134,44 @@ export function createHistoryService(token, request = fetch) {
     const seasons = [...new Set(rows.filter(Number.isInteger))].sort((a, b) => a - b);
     const payloads = [];
     let failures = 0;
-    for (let index = 0; index < seasons.length; index += 4) {
-      const batch = await Promise.allSettled(seasons.slice(index, index + 4).map(async season => {
+    let plan;
+    const withinPlan = season => !plan || (season >= plan.from && season <= plan.to);
+    const recordSeason = async season => {
+      try {
         const endpoint = player ? 'players' : 'fixtures';
         const params = player ? { id, season } : { team: id, season, status: 'FT-AET-PEN' };
         const first = await load(endpoint, params);
         const pages = [...first.rows];
         for (let page = 2; page <= first.pages; page++) pages.push(...(await load(endpoint, { ...params, page })).rows);
-        return [season, pages];
-      }));
-      for (const result of batch) {
-        if (result.status === 'fulfilled') payloads.push(result.value);
+        payloads.push([season, pages]);
+      } catch (error) {
+        if (error instanceof SeasonPlanError) plan = error;
         else failures++;
       }
+    };
+    if (seasons.length) await recordSeason(seasons[0]);
+    for (let index = 1; index < seasons.length; index += 4) {
+      await Promise.all(seasons.slice(index, index + 4).filter(withinPlan).map(recordSeason));
     }
-    if (seasons.length && !payloads.length) throw new ServiceError(502, 'El proveedor no habilitó ninguna de las temporadas anunciadas para esta entidad.');
+    if (seasons.length && !payloads.length) {
+      throw plan ?? new ServiceError(502, 'API-Football no devolvió estadísticas para las temporadas anunciadas.');
+    }
+    payloads.sort(([left], [right]) => left - right);
+    const covered = payloads.filter(([, entries]) => entries.length).map(([season]) => season);
+    const scope = covered.join(', ');
     const aggregate = player ? summarizePlayer(payloads) : summarizeTeam(payloads.map(([, list]) => list), Number(id));
     return {
       name: player ? [identity.firstname, identity.lastname].filter(Boolean).join(' ') || identity.name : identity.name,
       kind, source: 'API-Football', sourceUrl: 'https://www.api-football.com/coverage',
-      coverage: seasons.length
-        ? `${payloads.length} de ${seasons.length} temporadas anunciadas consultadas (${seasons[0]}–${seasons.at(-1)}).${failures ? ' Algunas consultas no estuvieron disponibles.' : ''} Totales de las competiciones con datos en el proveedor.`
-        : 'El proveedor no registra temporadas con estadísticas para esta entidad.',
+      partial: covered.length < seasons.length,
+      coverage: [
+        seasons.length
+          ? `Hay datos para ${covered.length} de ${seasons.length} temporadas anunciadas.`
+          : 'El proveedor no registra temporadas con estadísticas para esta entidad.',
+        scope && `Temporadas con datos: ${scope}.`,
+        plan?.message,
+        failures > 0 && 'Algunas consultas fallaron.',
+      ].filter(Boolean).join(' '),
       ...aggregate,
     };
   }

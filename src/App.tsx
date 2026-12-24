@@ -1,5 +1,7 @@
 import { ArrowLeft, BarChart3, Database, FileText, Goal, ListFilter, LoaderCircle, SearchX, Upload } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { CatalogCoverage } from './components/CatalogCoverage';
+import { Faq } from './components/Faq';
 import { FilterPanel } from './components/Filters';
 import { MatchDetails } from './components/MatchDetails';
 import { MatchList } from './components/MatchList';
@@ -19,7 +21,6 @@ export default function App() {
   const [route, setRoute] = useState(readRoute);
   const [selectedId, setSelectedId] = useState('3869685');
   const [mode, setMode] = useState<'match' | 'summary'>('match');
-  const [catalogOnly, setCatalogOnly] = useState(true);
   const [mobileDetail, setMobileDetail] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
   const [importStatus, setImportStatus] = useState('');
@@ -66,6 +67,13 @@ export default function App() {
       <div className="workspace-heading">
         <div><h1>Explorador de partidos</h1><p>Buscá encuentros, analizá jugadas y navegá sus grabaciones.</p></div>
         <div className="workspace-actions">
+          <CatalogCoverage matches={archive.matches} videoIds={archive.internalVideoIds} onSelect={match => {
+            if (!archive.results.some(result => result.id === match.id)) archive.clear();
+            setSelectedId(match.id);
+            setMode('match');
+            setMobileDetail(true);
+          }} />
+          <Faq />
           <label className="small-button bulk-import"><Upload size={15} /> Importar videos
             <input type="file" accept=".json,application/json" onChange={async change => {
               const file = change.target.files?.[0];
@@ -90,11 +98,10 @@ export default function App() {
         </div>
         <div className="results-slot"><MatchList matches={archive.results} selected={selected?.id}
           select={match => { setSelectedId(match.id); setMode('match'); setMobileDetail(true); }} filters={archive.filters}
-          remove={key => archive.changeFilter(key, '')} clear={archive.clear} sort={archive.sort} setSort={archive.setSort} videoIds={archive.videoIds} /></div>
+          remove={key => archive.changeFilter(key, '')} clear={archive.clear} sort={archive.sort} setSort={archive.setSort} videoIds={archive.internalVideoIds} /></div>
         <div className="detail-slot">
           <button className="back-results small-button mobile-only" onClick={() => setMobileDetail(false)}><ArrowLeft size={15} /> Volver a los resultados</button>
-          {mode === 'summary' ? <Summary key={JSON.stringify(archive.filters)} matches={archive.results} filters={archive.filters}
-            catalogOnly={catalogOnly} setCatalogOnly={setCatalogOnly} />
+          {mode === 'summary' ? <Summary key={JSON.stringify(archive.filters)} matches={archive.results} filters={archive.filters} />
             : selected ? <MatchDetails key={selected.id} match={selected} hasVideo={archive.internalVideoIds.has(selected.id)} />
               : <div className="empty panel detail-empty"><SearchX size={28} /><strong>No hay partidos para mostrar</strong><button className="text-button" onClick={archive.clear}>Limpiar filtros</button></div>}
         </div>

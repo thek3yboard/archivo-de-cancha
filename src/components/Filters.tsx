@@ -98,7 +98,10 @@ export function FilterPanel({ filters, options, change, clear, close }: FilterPa
       </Group>
       <Group title="Entrenador" count={count('coach', 'coachTeam')}>{field('coach', 'option-coaches')}{field('coachTeam', 'option-teams')}</Group>
       <Group title="Árbitro y estadio" count={count('referee', 'venue')}>{field('referee', 'option-referees')}{field('venue', 'option-venues')}</Group>
-      <Group title="Video" count={count('hasVideo')}>{toggle('hasVideo', 'Solo con grabación o ficha de video')}</Group>
+      <Group title="Video" count={count('hasVideo', 'hasVideoTimestamps')}>
+        {toggle('hasVideo', 'Solo con grabación vinculada')}
+        {toggle('hasVideoTimestamps', 'Solo con video y saltos a jugadas')}
+      </Group>
     </div>
     <div className="filter-foot"><CircleHelp size={14} /> <a href="https://github.com/rhinoah/futbol-argentino-data" target="_blank" rel="noreferrer">Resultados argentinos</a><span>·</span>
       <a href="https://github.com/hudl/open-data" target="_blank" rel="noreferrer">Eventos de StatsBomb</a></div>

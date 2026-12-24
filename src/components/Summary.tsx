@@ -3,27 +3,18 @@ import { useState } from 'react';
 import type { Match, Side } from '../types';
 import type { Filters } from '../utils/filters';
 import { formatNumber, goals, outcomeFor, playerSide, shots, textContains } from '../utils/matches';
-import { CareerSummary } from './CareerSummary';
 
 function Metric({ label, value, tone = '' }: { label: string; value: number; tone?: string }) {
   return <div className={'metric ' + tone}><strong>{formatNumber(value)}</strong><span>{label}</span></div>;
 }
 
-export function Summary({ matches, filters, catalogOnly, setCatalogOnly }: {
+export function Summary({ matches, filters }: {
   matches: Match[];
   filters: Filters;
-  catalogOnly: boolean;
-  setCatalogOnly: (value: boolean) => void;
 }) {
   const player = filters.player || filters.scorer || filters.shotPlayer || filters.assist;
   const focus = player || filters.team;
   const [selectedTeam, setSelectedTeam] = useState('');
-  const scope = <label className="summary-scope"><input type="checkbox" checked={catalogOnly}
-    onChange={event => setCatalogOnly(event.target.checked)} /> Solo partidos del catálogo</label>;
-  if (!catalogOnly) return <article className="summary-detail panel">
-    <header className="summary-hero"><BarChart3 size={23} /><p>HISTORIAL EXTERNO</p><h2>Carrera e historial</h2>{scope}</header>
-    <CareerSummary initialKind={player || !filters.team ? 'player' : 'team'} initialName={focus || filters.query} />
-  </article>;
   const scoped = matches.map(match => {
     const side: Side | undefined = player ? playerSide(match, player) :
       filters.team ? (textContains(match.home.name, filters.team) ? 'home' : 'away') : undefined;
@@ -60,7 +51,7 @@ export function Summary({ matches, filters, catalogOnly, setCatalogOnly }: {
 
   return <article className="summary-detail panel">
     <header className="summary-hero"><BarChart3 size={23} /><p>RESUMEN DEL CATÁLOGO</p>
-      <h2>{focus || 'Partidos filtrados'}</h2><span>{formatNumber(matches.length)} partidos en la selección</span>{scope}</header>
+      <h2>{focus || 'Partidos filtrados'}</h2><span>{formatNumber(matches.length)} partidos en la selección</span></header>
     <div className="summary-body">
       <div className="section-heading"><h3>Resumen global</h3><select aria-label="Equipo del resumen" value={selectedTeam}
         onChange={event => setSelectedTeam(event.target.value)}><option value="">Todos los equipos</option>{teams.map(team => <option key={team}>{team}</option>)}</select></div>
@@ -85,7 +76,7 @@ export function Summary({ matches, filters, catalogOnly, setCatalogOnly }: {
         <Metric label="Amarillas" value={events.filter(event => event.type === 'yellow' && textContains(event.player, player)).length} tone="warning" />
         <Metric label="Rojas" value={events.filter(event => event.type === 'red' && textContains(event.player, player)).length} tone="negative" />
       </div>
-      <p className="coverage">Eventos disponibles en {records.filter(({ match }) => match.source === 'statsbomb').length} de {records.length} partidos.</p>
+      <p className="coverage">Hay eventos en {records.filter(({ match }) => match.events.length > 0).length} de {records.length} partidos. {records.filter(({ match }) => match.source === 'statsbomb').length} tienen eventos detallados de StatsBomb.</p>
       <div className="section-heading"><h3><Globe2 size={16} /> Por equipo</h3></div>
       <div className="table-scroll"><table><thead><tr><th>Equipo</th><th>PJ</th><th>Ganados</th><th>Goles del equipo</th>
         {player && <><th>Goles del jugador</th><th>Asistencias</th></>}</tr></thead>

@@ -7,7 +7,7 @@ export const emptyFilters = {
   total: '', totalOp: '', result: '', scorer: '', assist: '', goalType: '', goalCount: '', goalOp: '',
   shotPlayer: '', shotOutcome: '', shotCount: '', shotOp: '', player: '', playerTeam: '', playerRival: '',
   teammate: '', teammate2: '', playerCoach: '', playerResult: '', coach: '', coachTeam: '',
-  referee: '', venue: '', hasVideo: '',
+  referee: '', venue: '', hasVideo: '', hasVideoTimestamps: '',
 };
 export type Filters = typeof emptyFilters;
 export type FilterKey = keyof Filters;
@@ -20,7 +20,8 @@ export const filterLabels: Record<FilterKey, string> = {
   goalOp: 'Comparación de goleador', shotPlayer: 'Tirador', shotOutcome: 'Remate', shotCount: 'Cantidad de tiros',
   shotOp: 'Comparación de tiros', player: 'Jugador', playerTeam: 'Equipo del jugador', playerRival: 'Rival del jugador',
   teammate: 'Compañero', teammate2: 'Otro compañero', playerCoach: 'Entrenador del jugador', playerResult: 'Resultado del jugador',
-  coach: 'Entrenador', coachTeam: 'Equipo del entrenador', referee: 'Árbitro', venue: 'Estadio', hasVideo: 'Con video',
+  coach: 'Entrenador', coachTeam: 'Equipo del entrenador', referee: 'Árbitro', venue: 'Estadio', hasVideo: 'Grabación vinculada',
+  hasVideoTimestamps: 'Video con saltos a jugadas',
 };
 
 function compare(value: string, observed: number | undefined, op: string) {
