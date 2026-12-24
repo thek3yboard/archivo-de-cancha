@@ -36,7 +36,7 @@ export const shots = (match: Match) => match.events.filter(event => (event.type 
 
 export function playerSide(match: Match, name: string): Side | undefined {
   if (!name) return undefined;
-  return (['home', 'away'] as const).find(side => match[side].players.some(player => player.position && textContains(player.name, name)) ||
+  return (['home', 'away'] as const).find(side => match[side].players.some(player => (player.starter ?? Boolean(player.position)) && textContains(player.name, name)) ||
     match.events.some(event => event.side === side && (textContains(event.player, name) || (event.assist && textContains(event.assist, name)) ||
       (event.type === 'substitution' && textContains(event.detail, name)))));
 }

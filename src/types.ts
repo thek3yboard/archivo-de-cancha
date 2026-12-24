@@ -14,6 +14,7 @@ export interface Player {
   name: string;
   number: number;
   position?: number;
+  starter?: boolean;
 }
 
 export interface MatchEvent {
@@ -61,6 +62,8 @@ export interface Match {
   source: 'statsbomb' | 'video' | 'results';
   sourceUrl?: string;
   sourceDetail?: string;
+  lineupSource?: string;
+  eventsSource?: string;
   kickoff?: string;
   status?: string;
   penalties?: [number, number];
@@ -121,6 +124,7 @@ export interface HistoryRecord {
   source: string;
   sourceUrl: string;
   coverage: string;
+  partial?: boolean;
   totals: HistoryTotals;
   rows: Array<{ name: string; totals: HistoryTotals }>;
   metricCoverage?: Partial<Record<HistoryMetric, { rows: number; total: number }>>;

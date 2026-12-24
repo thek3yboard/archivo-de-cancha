@@ -103,6 +103,7 @@ export function MatchDetails({ match, hasVideo }: { match: Match; hasVideo: bool
     <div className="detail-content">
       {match.source === 'results' && <div className="fixture-coverage">
         <span>{match.score ? 'Resultado histórico' : 'Marcador sin confirmar'}{match.publishedGoals && ' · Goles con marcas de Footballia'}{match.status && ' · ' + match.status.replaceAll('_', ' ')}</span>
+        {match.eventsSource && <a href={match.eventsSource} target="_blank" rel="noreferrer">Fuente de tarjetas y cambios <ExternalLink size={12} /></a>}
         {match.sourceUrl && <a href={match.sourceDetail ?? match.sourceUrl} target="_blank" rel="noreferrer">Fuente del partido <ExternalLink size={12} /></a>}
       </div>}
       {tab === 'map' && <ShotMap match={match} />}

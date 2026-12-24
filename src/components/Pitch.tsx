@@ -1,4 +1,4 @@
-import { ArrowDownLeft, ArrowUpRight, Crosshair, Play, X } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, Crosshair, ExternalLink, Play, X } from 'lucide-react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Match, MatchEvent, Player, Side } from '../types';
@@ -80,7 +80,9 @@ export function Lineups({ match }: { match: Match }) {
   const hasLineups = sides.some(side => match[side].players.length > 0);
   if (!hasLineups) return <div className="empty"><strong>No hay alineaciones registradas</strong></div>;
   return <section className="lineups">
-    <div className="section-heading"><h3>Alineaciones</h3></div>
+    <div className="section-heading"><h3>Alineaciones</h3>
+      {match.lineupSource && <a className="text-button" href={match.lineupSource} target="_blank" rel="noreferrer">Fuente de las alineaciones <ExternalLink size={12} /></a>}
+    </div>
     <div className="lineup-head">{sides.map(side => {
       const team = match[side];
       return <div key={side}><strong>{team.flag} {team.name}</strong><span>{team.coach}{team.formation ? ' · ' + String(team.formation).split('').join('-') : ''}</span></div>;
@@ -90,7 +92,7 @@ export function Lineups({ match }: { match: Match }) {
         <PlayerPin key={side + player.number} side={side} player={player} />))}
     </Pitch>}
     <div className="roster">{sides.map(side => <div key={side}>
-      <h4>{match[side].name}</h4><ul>{match[side].players.map(player => <li key={player.number + player.name}><b>{player.number}</b><span>{player.name}</span><small>{player.position ? 'Titular' : 'Banco'}</small></li>)}</ul>
+      <h4>{match[side].name}</h4><ul>{match[side].players.map(player => <li key={player.number + player.name}><b>{player.number || '—'}</b><span>{player.name}</span><small>{(player.starter ?? Boolean(player.position)) ? 'Titular' : 'Banco'}</small></li>)}</ul>
     </div>)}</div>
   </section>;
 }

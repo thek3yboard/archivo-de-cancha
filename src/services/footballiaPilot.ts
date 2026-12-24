@@ -28,20 +28,31 @@ export interface FootballiaCatalog {
 
 const opposite = (side: Side): Side => side === 'home' ? 'away' : 'home';
 
-function publishedGoals(references: PilotReference[], source: VideoSource) {
+export interface PublishedGoal {
+  side: Side;
+  player: string;
+  minute: number;
+  base?: number;
+}
+
+export function footballiaGoalEvent(goal: PublishedGoal, id: string, format: string): MatchEvent {
+  const base = goal.base ?? goal.minute;
+  const period = base <= 45 ? 1 : base <= 90 || format === 'Liga' ? 2 : base <= 105 ? 3 : 4;
+  const relativeMinute = Math.max(0, goal.minute - 1 - [0, 0, 45, 90, 105][period]);
+  return {
+    id, side: goal.side, type: 'goal', player: goal.player, period,
+    minute: goal.minute - 1, second: 0, time: relativeMinute * 60, outcome: 'Gol',
+  };
+}
+
+function publishedGoals(references: PilotReference[], source: VideoSource, format: string) {
   const cues: Record<string, VideoPoint> = {};
   const events: MatchEvent[] = [];
   for (const [index, reference] of references.entries()) {
     const part = source.parts.find(item => item.mediaId === reference.mediaId);
     if (!part || !reference.side || !reference.player || !reference.minute) continue;
-    const base = reference.base ?? reference.minute;
-    const period = base <= 45 ? 1 : base <= 90 ? 2 : base <= 105 ? 3 : 4;
-    const relativeMinute = Math.max(0, reference.minute - 1 - [0, 0, 45, 90, 105][period]);
     const id = 'footballia-gol-' + index;
-    events.push({
-      id, side: reference.side, type: 'goal', player: reference.player, period,
-      minute: reference.minute - 1, second: 0, time: relativeMinute * 60, outcome: 'Gol',
-    });
+    events.push(footballiaGoalEvent({ ...reference, side: reference.side, player: reference.player, minute: reference.minute }, id, format));
     cues[id] = { partId: part.id, seconds: reference.seconds };
   }
   return { events, replay: { ...source, cues } };
@@ -57,7 +68,7 @@ export function withFootballiaReplay(match: Match, pilot: FootballiaReplayMatch)
     : reference);
   const detail = match.source === 'statsbomb'
     ? { events: match.events, replay: synchronizeFromGoals(source, match.events, references).source }
-    : publishedGoals(references, source);
+    : publishedGoals(references, source, match.format);
   return {
     ...match, ...detail, replayPage: pilot.page,
     stage: match.id === '3889149' ? 'Final' : match.stage,

@@ -4,3 +4,4 @@ dist/
 .pnpm-store/
 .env.local
 .env.*.local
+/public/data/*.json.tmp
