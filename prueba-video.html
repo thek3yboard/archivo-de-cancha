@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba de reproducción de video</title>
+<style>
+  body { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; font: 1rem system-ui; }
+  label, output { display: block; margin: 1rem 0 .35rem; }
+  input, button { font: inherit; padding: .4rem; }
+  input[type="url"] { width: min(100%, 38rem); box-sizing: border-box; }
+  video { display: block; width: 100%; max-height: 55vh; margin: 1rem 0; background: #151515; }
+  output { white-space: pre-wrap; }
+</style>
+<h1>Prueba de reproducción de video</h1>
+<form id="source-form">
+  <label for="source">URL de un video autorizado</label>
+  <input id="source" type="url" placeholder="https://…" required>
+  <button>Cargar</button>
+</form>
+<video id="video" controls playsinline preload="metadata"></video>
+<form id="seek-form">
+  <label for="seconds">Posición en segundos</label>
+  <input id="seconds" type="number" value="600" min="0" step="0.1" required>
+  <button id="seek-button" disabled>Saltar</button>
+</form>
+<output id="log" aria-live="polite">Ingresá una URL para empezar.</output>
+<script>
+  const video = document.querySelector('#video');
+  const source = document.querySelector('#source');
+  const seekButton = document.querySelector('#seek-button');
+  const log = document.querySelector('#log');
+  let requestedTime = null;
+
+  function report(message) {
+    log.textContent += (log.textContent ? '\n' : '') + message;
+  }
+
+  document.querySelector('#source-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const url = new URL(source.value);
+    if (!['http:', 'https:'].includes(url.protocol)) {
+      log.textContent = 'Ingresá una URL HTTP o HTTPS.';
+      return;
+    }
+    seekButton.disabled = true;
+    requestedTime = null;
+    log.textContent = 'Solicitando el video…';
+    video.src = url.href;
+    video.load();
+  });
+
+  video.addEventListener('loadedmetadata', () => {
+    seekButton.disabled = false;
+    const duration = Number.isFinite(video.duration) ? video.duration.toFixed(1) + ' s' : 'desconocida';
+    report('Metadatos recibidos. Duración: ' + duration);
+  });
+  video.addEventListener('playing', () => report('Reproducción iniciada.'));
+  video.addEventListener('error', () => {
+    seekButton.disabled = true;
+    requestedTime = null;
+    const code = video.error?.code ?? '?';
+    report('El navegador no pudo cargar o reproducir el video. Código: ' + code +
+      '. Consultá Network para ver la respuesta HTTP.');
+  });
+
+  document.querySelector('#seek-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const target = document.querySelector('#seconds').valueAsNumber;
+    if (!Number.isFinite(target) || target < 0 || target >= video.duration) {
+      report('Elegí un segundo dentro de la duración del video.');
+      return;
+    }
+    requestedTime = target;
+    report('Salto solicitado a ' + target.toFixed(1) + ' s.');
+    video.currentTime = target;
+  });
+
+  video.addEventListener('seeked', () => {
+    if (requestedTime === null) return;
+    const reached = video.currentTime;
+    const result = Math.abs(reached - requestedTime) <= 1 ? 'Salto confirmado' : 'Salto impreciso';
+    report(result + '. Posición alcanzada: ' + reached.toFixed(1) + ' s.');
+    requestedTime = null;
+  });
+</script>
+</html>

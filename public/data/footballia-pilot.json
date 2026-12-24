@@ -1,0 +1,1177 @@
+{
+  "elapsedMs": 47945,
+  "attempted": 30,
+  "matches": [
+    {
+      "id": "3750191",
+      "group": "Argentina",
+      "page": "https://footballia.eu/matches/argentina-england",
+      "reverse": false,
+      "expected": 1,
+      "parts": [
+        {
+          "id": "30646",
+          "url": "https://videos.footballia.net/uploads/video/source_file/30646/1986_Argentina_-_England.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "30646",
+          "seconds": 3542,
+          "player": "Maradona",
+          "base": 51,
+          "minute": 51
+        },
+        {
+          "side": "home",
+          "mediaId": "30646",
+          "seconds": 3771,
+          "player": "Maradona",
+          "base": 55,
+          "minute": 55
+        },
+        {
+          "side": "away",
+          "mediaId": "30646",
+          "seconds": 5356,
+          "player": "Lineker",
+          "base": 81,
+          "minute": 81
+        }
+      ]
+    },
+    {
+      "id": "3889148",
+      "group": "Argentina",
+      "page": "https://footballia.eu/matches/argentina-belgium-world-cup",
+      "reverse": false,
+      "expected": 1,
+      "parts": [
+        {
+          "id": "921",
+          "url": "https://videos.footballia.net/uploads/video/source_file/921/1986_Argentina_-_B_lgica.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "921",
+          "seconds": 2685,
+          "player": "Maradona",
+          "base": 51,
+          "minute": 51
+        },
+        {
+          "side": "home",
+          "mediaId": "921",
+          "seconds": 3395,
+          "player": "Maradona",
+          "base": 63,
+          "minute": 63
+        }
+      ]
+    },
+    {
+      "id": "3889149",
+      "group": "Argentina",
+      "page": "https://footballia.eu/matches/argentina-germany",
+      "reverse": false,
+      "expected": 1,
+      "parts": [
+        {
+          "id": "5195",
+          "url": "https://videos.footballia.net/uploads/video/source_file/5195/1986_Argentina_-_RFA.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "5195",
+          "seconds": 1858,
+          "player": "Brown",
+          "base": 23,
+          "minute": 23
+        },
+        {
+          "side": "home",
+          "mediaId": "5195",
+          "seconds": 3963,
+          "player": "Valdano",
+          "base": 56,
+          "minute": 56
+        },
+        {
+          "side": "away",
+          "mediaId": "5195",
+          "seconds": 5027,
+          "player": "Rummenigge",
+          "base": 74,
+          "minute": 74
+        },
+        {
+          "side": "away",
+          "mediaId": "5195",
+          "seconds": 5527,
+          "player": "Völler",
+          "base": 81,
+          "minute": 81
+        },
+        {
+          "side": "home",
+          "mediaId": "5195",
+          "seconds": 5674,
+          "player": "Burruchaga",
+          "base": 84,
+          "minute": 84
+        }
+      ]
+    },
+    {
+      "id": "3793185",
+      "group": "Argentina",
+      "page": "https://footballia.eu/matches/brazil-argentina",
+      "reverse": false,
+      "expected": 1,
+      "parts": [
+        {
+          "id": "587",
+          "url": "https://videos.footballia.net/uploads/video/source_file/587/1990_Brazil_-_Argentina.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "away",
+          "mediaId": "587",
+          "seconds": 5079,
+          "player": "Caniggia",
+          "base": 81,
+          "minute": 81
+        }
+      ]
+    },
+    {
+      "id": "7531",
+      "group": "Argentina",
+      "page": "https://footballia.eu/matches/argentina-iceland",
+      "reverse": false,
+      "expected": 1,
+      "parts": [
+        {
+          "id": "14183",
+          "url": "https://videos.footballia.net/uploads/video/source_file/14183/2018_Argentina_-_Islandia.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "14183",
+          "seconds": 1523,
+          "player": "Agüero",
+          "base": 19,
+          "minute": 19
+        },
+        {
+          "side": "away",
+          "mediaId": "14183",
+          "seconds": 1767,
+          "player": "Finnbogason",
+          "base": 23,
+          "minute": 23
+        }
+      ]
+    },
+    {
+      "id": "7580",
+      "group": "Argentina",
+      "page": "https://footballia.eu/matches/france-argentina-world-cup",
+      "reverse": false,
+      "expected": 2,
+      "parts": [
+        {
+          "id": "14454",
+          "url": "https://videos.footballia.net/uploads/video/source_file/14454/2018_Francia_-_Argentina_-_1.mp4"
+        },
+        {
+          "id": "14742",
+          "url": "https://videos.footballia.net/uploads/video/source_file/14742/2018_Francia_-_Argentina_-_2.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "14454",
+          "seconds": 1131,
+          "player": "Griezmann",
+          "base": 13,
+          "minute": 13
+        },
+        {
+          "side": "away",
+          "mediaId": "14454",
+          "seconds": 2805,
+          "player": "Di María",
+          "base": 41,
+          "minute": 41
+        },
+        {
+          "side": "away",
+          "mediaId": "14742",
+          "seconds": 197,
+          "player": "Mercado",
+          "base": 48,
+          "minute": 48
+        },
+        {
+          "side": "home",
+          "mediaId": "14742",
+          "seconds": 747,
+          "player": "Pavard",
+          "base": 57,
+          "minute": 57
+        },
+        {
+          "side": "home",
+          "mediaId": "14742",
+          "seconds": 1122,
+          "player": "Mbappé",
+          "base": 64,
+          "minute": 64
+        },
+        {
+          "side": "home",
+          "mediaId": "14742",
+          "seconds": 1408,
+          "player": "Mbappé",
+          "base": 68,
+          "minute": 68
+        },
+        {
+          "side": "away",
+          "mediaId": "14742",
+          "seconds": 2862,
+          "player": "Agüero",
+          "base": 93,
+          "minute": 93
+        }
+      ]
+    },
+    {
+      "id": "3857289",
+      "group": "Argentina",
+      "page": "https://footballia.eu/matches/argentina-mexico-world-cup-2022",
+      "reverse": false,
+      "expected": 2,
+      "parts": [
+        {
+          "id": "50210",
+          "url": "https://videos.footballia.net/uploads/video/source_file/50210/2022ArgMex_1st.mp4"
+        },
+        {
+          "id": "50211",
+          "url": "https://videos.footballia.net/uploads/video/source_file/50211/2022ArgMex_2nd.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "50211",
+          "seconds": 1181,
+          "player": "Messi",
+          "base": 64,
+          "minute": 64
+        },
+        {
+          "side": "home",
+          "mediaId": "50211",
+          "seconds": 2570,
+          "player": "E. Fernández",
+          "base": 87,
+          "minute": 87
+        }
+      ]
+    },
+    {
+      "id": "3869151",
+      "group": "Argentina",
+      "page": "https://footballia.eu/matches/argentina-australia-world-cup",
+      "reverse": false,
+      "expected": 2,
+      "parts": [
+        {
+          "id": "50224",
+          "url": "https://videos.footballia.net/uploads/video/source_file/50224/2022ArgAus_1st.mp4"
+        },
+        {
+          "id": "50225",
+          "url": "https://videos.footballia.net/uploads/video/source_file/50225/2022ArgAus_2nd.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "50224",
+          "seconds": 2478,
+          "player": "Messi",
+          "base": 35,
+          "minute": 35
+        },
+        {
+          "side": "home",
+          "mediaId": "50225",
+          "seconds": 780,
+          "player": "J. Álvarez",
+          "base": 57,
+          "minute": 57
+        },
+        {
+          "side": "away",
+          "mediaId": "50225",
+          "seconds": 1947,
+          "player": "Goodwin",
+          "base": 77,
+          "minute": 77
+        }
+      ]
+    },
+    {
+      "id": "3869321",
+      "group": "Argentina",
+      "page": "https://footballia.eu/matches/netherlands-argentina-world-cup-2022",
+      "reverse": false,
+      "expected": 3,
+      "parts": [
+        {
+          "id": "50234",
+          "url": "https://videos.footballia.net/uploads/video/source_file/50234/2022NedArg_1st.mp4"
+        },
+        {
+          "id": "50235",
+          "url": "https://videos.footballia.net/uploads/video/source_file/50235/2022NedArg_2nd.mp4"
+        },
+        {
+          "id": "50236",
+          "url": "https://videos.footballia.net/uploads/video/source_file/50236/2022NedArg_ET_Pen.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "away",
+          "mediaId": "50234",
+          "seconds": 2409,
+          "player": "Molina",
+          "base": 35,
+          "minute": 35
+        },
+        {
+          "side": "away",
+          "mediaId": "50235",
+          "seconds": 1779,
+          "player": "Messi",
+          "base": 73,
+          "minute": 73
+        },
+        {
+          "side": "home",
+          "mediaId": "50235",
+          "seconds": 2356,
+          "player": "Weghorst",
+          "base": 83,
+          "minute": 83
+        },
+        {
+          "side": "home",
+          "mediaId": "50235",
+          "seconds": 3452,
+          "player": "Weghorst",
+          "base": 90,
+          "minute": 90
+        },
+        {
+          "mediaId": "50236",
+          "seconds": 2327
+        }
+      ]
+    },
+    {
+      "id": "3869519",
+      "group": "Argentina",
+      "page": "https://footballia.eu/matches/argentina-croatia-world-cup-2022",
+      "reverse": false,
+      "expected": 2,
+      "parts": [
+        {
+          "id": "50237",
+          "url": "https://videos.footballia.net/uploads/video/source_file/50237/2022ArgCro_1st.mp4"
+        },
+        {
+          "id": "50238",
+          "url": "https://videos.footballia.net/uploads/video/source_file/50238/2022ArgCro_2nd.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "50237",
+          "seconds": 2347,
+          "player": "Messi",
+          "base": 34,
+          "minute": 34
+        },
+        {
+          "side": "home",
+          "mediaId": "50237",
+          "seconds": 2641,
+          "player": "J. Álvarez",
+          "base": 39,
+          "minute": 39
+        },
+        {
+          "side": "home",
+          "mediaId": "50238",
+          "seconds": 1466,
+          "player": "J. Álvarez",
+          "base": 69,
+          "minute": 69
+        }
+      ]
+    },
+    {
+      "id": "3942228",
+      "group": "Argentina",
+      "page": "https://footballia.eu/matches/argentina-ecuador-copa-america-2024",
+      "reverse": false,
+      "expected": 3,
+      "parts": [
+        {
+          "id": "65009",
+          "url": "https://videos.footballia.net/uploads/video/source_file/65009/2024_Argentina_-_Ecuador_-_1.mp4"
+        },
+        {
+          "id": "65011",
+          "url": "https://videos.footballia.net/uploads/video/source_file/65011/2024_Argentina_-_Ecuador_-_2.mp4"
+        },
+        {
+          "id": "65012",
+          "url": "https://videos.footballia.net/uploads/video/source_file/65012/2024_Argentina_-_Ecuador_-_3.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "65009",
+          "seconds": 2575,
+          "player": "L. Martínez",
+          "base": 35,
+          "minute": 35
+        },
+        {
+          "side": "away",
+          "mediaId": "65011",
+          "seconds": 2823,
+          "player": "Rodríguez",
+          "base": 92,
+          "minute": 92
+        },
+        {
+          "mediaId": "65012",
+          "seconds": 197
+        }
+      ]
+    },
+    {
+      "id": "3943077",
+      "group": "Argentina",
+      "page": "https://footballia.eu/matches/argentina-colombia-copa-america-2024",
+      "reverse": false,
+      "expected": 4,
+      "parts": [
+        {
+          "id": "65076",
+          "url": "https://videos.footballia.net/uploads/video/source_file/65076/2024ArgCol_1st.mp4"
+        },
+        {
+          "id": "65078",
+          "url": "https://videos.footballia.net/uploads/video/source_file/65078/2024_Argentina_-_Colombia_-_2.mp4"
+        },
+        {
+          "id": "65079",
+          "url": "https://videos.footballia.net/uploads/video/source_file/65079/2024_Argentina_-_Colombia_-_3.mp4"
+        },
+        {
+          "id": "65080",
+          "url": "https://videos.footballia.net/uploads/video/source_file/65080/2024_Argentina_-_Colombia_-_4.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "65079",
+          "seconds": 1756,
+          "player": "L. Martínez",
+          "base": 112,
+          "minute": 112
+        }
+      ]
+    },
+    {
+      "id": "arg-4a13aabbded831e190f2",
+      "group": "Boca",
+      "page": "https://footballia.eu/matches/real-madrid-boca-juniors",
+      "reverse": true,
+      "expected": 1,
+      "parts": [
+        {
+          "id": "808",
+          "url": "https://videos.footballia.net/uploads/video/source_file/808/2000_Boca_-_RMA.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "away",
+          "mediaId": "808",
+          "seconds": 189,
+          "player": "Palermo",
+          "base": 3,
+          "minute": 3
+        },
+        {
+          "side": "away",
+          "mediaId": "808",
+          "seconds": 382,
+          "player": "Palermo",
+          "base": 6,
+          "minute": 6
+        },
+        {
+          "side": "home",
+          "mediaId": "808",
+          "seconds": 737,
+          "player": "Roberto Carlos",
+          "base": 12,
+          "minute": 12
+        }
+      ]
+    },
+    {
+      "id": "arg-0c995885ee69de87ac5a",
+      "group": "Boca",
+      "page": "https://footballia.eu/matches/ac-milan-boca-juniors",
+      "reverse": true,
+      "expected": 2,
+      "parts": [
+        {
+          "id": "1511",
+          "url": "https://videos.footballia.net/uploads/video/source_file/1511/2003_Milan_-_Boca_-_1.mp4"
+        },
+        {
+          "id": "1512",
+          "url": "https://videos.footballia.net/uploads/video/source_file/1512/2003_Milan_-_Boca_-_2.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "1511",
+          "seconds": 1999,
+          "player": "Tomasson",
+          "base": 24,
+          "minute": 24
+        },
+        {
+          "side": "away",
+          "mediaId": "1511",
+          "seconds": 2326,
+          "player": "Donnet",
+          "base": 29,
+          "minute": 29
+        },
+        {
+          "mediaId": "1512",
+          "seconds": 2113
+        }
+      ]
+    },
+    {
+      "id": "arg-2094977ec8fdf1e6de8c",
+      "group": "Boca",
+      "page": "https://footballia.eu/matches/bayern-munchen-boca-juniors",
+      "reverse": false,
+      "expected": 2,
+      "parts": [
+        {
+          "id": "1476",
+          "url": "https://videos.footballia.net/uploads/video/source_file/1476/2001_Bayern_-_Boca_-_1.mp4"
+        },
+        {
+          "id": "1477",
+          "url": "https://videos.footballia.net/uploads/video/source_file/1477/2001_Bayern_-_Boca_-_2.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "1477",
+          "seconds": 1226,
+          "player": "Kuffour",
+          "base": 109,
+          "minute": 109
+        }
+      ]
+    },
+    {
+      "id": "arg-e8d4a87fedbc03e0dc1a",
+      "group": "Boca",
+      "page": "https://footballia.eu/matches/boca-juniors-gremio-fbpa",
+      "reverse": false,
+      "expected": 1,
+      "parts": [
+        {
+          "id": "1558",
+          "url": "https://videos.footballia.net/uploads/video/source_file/1558/2007_Boca_-_Gr_mio.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "1558",
+          "seconds": 1402,
+          "player": "Palacio",
+          "base": 18,
+          "minute": 18
+        },
+        {
+          "side": "home",
+          "mediaId": "1558",
+          "seconds": 4798,
+          "player": "Riquelme",
+          "base": 73,
+          "minute": 73
+        },
+        {
+          "side": "home",
+          "mediaId": "1558",
+          "seconds": 5728,
+          "player": "Patrício",
+          "base": 89,
+          "minute": 89
+        }
+      ]
+    },
+    {
+      "id": "arg-bb7344d6f8e42d9dcacf",
+      "group": "Boca",
+      "page": "https://footballia.eu/matches/gremio-fbpa-boca-juniors",
+      "reverse": false,
+      "expected": 1,
+      "parts": [
+        {
+          "id": "8976",
+          "url": "https://videos.footballia.net/uploads/video/source_file/8976/2007GreBoc.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "away",
+          "mediaId": "8976",
+          "seconds": 4849,
+          "player": "Riquelme",
+          "base": 69,
+          "minute": 69
+        },
+        {
+          "side": "away",
+          "mediaId": "8976",
+          "seconds": 5565,
+          "player": "Riquelme",
+          "base": 81,
+          "minute": 81
+        }
+      ]
+    },
+    {
+      "id": "arg-b42bd69027aa468cfae2",
+      "group": "Boca",
+      "page": "https://footballia.eu/matches/boca-juniors-se-palmeiras",
+      "reverse": false,
+      "expected": 1,
+      "parts": [
+        {
+          "id": "17647",
+          "url": "https://videos.footballia.net/uploads/video/source_file/17647/2000_Boca_-_Palmeiras.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "17647",
+          "seconds": 1983,
+          "player": "Arruabarrena",
+          "base": 22,
+          "minute": 22
+        },
+        {
+          "side": "away",
+          "mediaId": "17647",
+          "seconds": 3301,
+          "player": "Pena",
+          "base": 43,
+          "minute": 43
+        },
+        {
+          "side": "home",
+          "mediaId": "17647",
+          "seconds": 5383,
+          "player": "Arruabarrena",
+          "base": 61,
+          "minute": 61
+        },
+        {
+          "side": "away",
+          "mediaId": "17647",
+          "seconds": 6088,
+          "player": "Euller",
+          "base": 73,
+          "minute": 73
+        }
+      ]
+    },
+    {
+      "id": "arg-b32f1a6d0529379ae9ed",
+      "group": "Boca",
+      "page": "https://footballia.eu/matches/se-palmeiras-boca-juniors-copa-libertadores-2000",
+      "reverse": false,
+      "expected": 1,
+      "parts": [
+        {
+          "id": "3061",
+          "url": "https://videos.footballia.net/uploads/video/source_file/3061/2000_Palmeiras_-_Boca.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "mediaId": "3061",
+          "seconds": 5972
+        }
+      ]
+    },
+    {
+      "id": "arg-d7dffe0c527afc69c44f",
+      "group": "Boca",
+      "page": "https://footballia.eu/matches/boca-juniors-fluminense-fc-copa-libertadores-2023",
+      "reverse": false,
+      "expected": 2,
+      "parts": [
+        {
+          "id": "57177",
+          "url": "https://videos.footballia.net/uploads/video/source_file/57177/FLU_2_x_1_BOC_-_NT.mp4"
+        },
+        {
+          "id": "57178",
+          "url": "https://videos.footballia.net/uploads/video/source_file/57178/FLU_2_x_1_BOC_-_ET.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "away",
+          "mediaId": "57177",
+          "seconds": 2136,
+          "player": "Cano",
+          "base": 36,
+          "minute": 36
+        },
+        {
+          "side": "home",
+          "mediaId": "57177",
+          "seconds": 4458,
+          "player": "Advíncula",
+          "base": 72,
+          "minute": 72
+        },
+        {
+          "side": "away",
+          "mediaId": "57178",
+          "seconds": 517,
+          "player": "J. Kennedy",
+          "base": 99,
+          "minute": 99
+        }
+      ]
+    },
+    {
+      "id": "3889082",
+      "group": "Boca",
+      "page": "https://footballia.eu/matches/boca-juniors-river-plate-primera-division-1981",
+      "reverse": false,
+      "expected": 1,
+      "parts": [
+        {
+          "id": "35193",
+          "url": "https://videos.footballia.net/uploads/video/source_file/35193/1981_Boca_-_River.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "35193",
+          "seconds": 3222,
+          "player": "Brindisi",
+          "base": 57,
+          "minute": 57
+        },
+        {
+          "side": "home",
+          "mediaId": "35193",
+          "seconds": 3535,
+          "player": "Brindisi",
+          "base": 62,
+          "minute": 62
+        },
+        {
+          "side": "home",
+          "mediaId": "35193",
+          "seconds": 3940,
+          "player": "Maradona",
+          "base": 68,
+          "minute": 68
+        }
+      ]
+    },
+    {
+      "id": "arg-50ee074a2e83155aba83",
+      "group": "River",
+      "page": "https://footballia.eu/matches/steaua-bucure-ti-river-plate",
+      "reverse": true,
+      "expected": 2,
+      "parts": [
+        {
+          "id": "51137",
+          "url": "https://videos.footballia.net/uploads/video/source_file/51137/1986SteRiv_1a.mp4"
+        },
+        {
+          "id": "51138",
+          "url": "https://videos.footballia.net/uploads/video/source_file/51138/1986SteRiv_2a.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "away",
+          "mediaId": "51137",
+          "seconds": 1805,
+          "player": "Alzamendi",
+          "base": 29,
+          "minute": 29
+        }
+      ]
+    },
+    {
+      "id": "arg-32140d4a42d294a08abb",
+      "group": "River",
+      "page": "https://footballia.eu/matches/river-plate-boca-juniors-copa-libertadores-2018",
+      "reverse": false,
+      "expected": 2,
+      "parts": [
+        {
+          "id": "17696",
+          "url": "https://videos.footballia.net/uploads/video/source_file/17696/2018_River_-_Boca__Libertadores__-_1.mp4"
+        },
+        {
+          "id": "17697",
+          "url": "https://videos.footballia.net/uploads/video/source_file/17697/2018_River_-_Boca__Libertadores__-_2.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "away",
+          "mediaId": "17696",
+          "seconds": 3080,
+          "player": "Benedetto",
+          "base": 44,
+          "minute": 44
+        },
+        {
+          "side": "home",
+          "mediaId": "17696",
+          "seconds": 4862,
+          "player": "Pratto",
+          "base": 68,
+          "minute": 68
+        },
+        {
+          "side": "home",
+          "mediaId": "17697",
+          "seconds": 1319,
+          "player": "Quintero",
+          "base": 109,
+          "minute": 109
+        },
+        {
+          "side": "home",
+          "mediaId": "17697",
+          "seconds": 2104,
+          "player": "G. Martínez",
+          "base": 122,
+          "minute": 122
+        }
+      ]
+    },
+    {
+      "id": "arg-bf412fbef80e013add6d",
+      "group": "River",
+      "page": "https://footballia.eu/matches/boca-juniors-river-plate-copa-libertadores-2018",
+      "reverse": false,
+      "expected": 1,
+      "parts": [
+        {
+          "id": "17624",
+          "url": "https://videos.footballia.net/uploads/video/source_file/17624/2018_Boca_-_River__Final_.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "17624",
+          "seconds": 2322,
+          "player": "Ábila",
+          "base": 34,
+          "minute": 34
+        },
+        {
+          "side": "away",
+          "mediaId": "17624",
+          "seconds": 2441,
+          "player": "Pratto",
+          "base": 35,
+          "minute": 35
+        },
+        {
+          "side": "home",
+          "mediaId": "17624",
+          "seconds": 3076,
+          "player": "Benedetto",
+          "base": 45,
+          "minute": 45
+        },
+        {
+          "side": "away",
+          "mediaId": "17624",
+          "seconds": 4360,
+          "player": "Izquierdoz",
+          "base": 61,
+          "minute": 61
+        }
+      ]
+    },
+    {
+      "id": "arg-8049154dd49bcd3d2071",
+      "group": "River",
+      "page": "https://footballia.eu/matches/river-plate-tigres-uanl",
+      "reverse": false,
+      "expected": 1,
+      "parts": [
+        {
+          "id": "1753",
+          "url": "https://videos.footballia.net/uploads/video/source_file/1753/2015_River_-_Tigres.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "1753",
+          "seconds": 2967,
+          "player": "Alario",
+          "base": 45,
+          "minute": 45
+        },
+        {
+          "side": "home",
+          "mediaId": "1753",
+          "seconds": 4924,
+          "player": "C. Sánchez",
+          "base": 75,
+          "minute": 75
+        },
+        {
+          "side": "home",
+          "mediaId": "1753",
+          "seconds": 5179,
+          "player": "Funes Mori",
+          "base": 79,
+          "minute": 79
+        }
+      ]
+    },
+    {
+      "id": "arg-06aaa320ffacbcaf3142",
+      "group": "River",
+      "page": "https://footballia.eu/matches/river-plate-fc-barcelona",
+      "reverse": false,
+      "expected": 1,
+      "parts": [
+        {
+          "id": "2110",
+          "url": "https://videos.footballia.net/uploads/video/source_file/2110/2015_Bar_a_-_River.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "away",
+          "mediaId": "2110",
+          "seconds": 2395,
+          "player": "Messi",
+          "base": 36,
+          "minute": 36
+        },
+        {
+          "side": "away",
+          "mediaId": "2110",
+          "seconds": 3433,
+          "player": "Suárez",
+          "base": 49,
+          "minute": 49
+        },
+        {
+          "side": "away",
+          "mediaId": "2110",
+          "seconds": 4571,
+          "player": "Suárez",
+          "base": 68,
+          "minute": 68
+        }
+      ]
+    },
+    {
+      "id": "arg-f745ecdb48f76714d64a",
+      "group": "River",
+      "page": "https://footballia.eu/matches/river-plate-atletico-nacional",
+      "reverse": false,
+      "expected": 1,
+      "parts": [
+        {
+          "id": "1345",
+          "url": "https://videos.footballia.net/uploads/video/source_file/1345/2014_River_-_At._Nacional.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "1345",
+          "seconds": 3751,
+          "player": "Mercado",
+          "base": 55,
+          "minute": 55
+        },
+        {
+          "side": "home",
+          "mediaId": "1345",
+          "seconds": 4017,
+          "player": "Pezzella",
+          "base": 59,
+          "minute": 59
+        }
+      ]
+    },
+    {
+      "id": "arg-55e6e6e3af6dda6e3218",
+      "group": "River",
+      "page": "https://footballia.eu/matches/river-plate-america-de-cali-copa-libertadores",
+      "reverse": false,
+      "expected": 1,
+      "parts": [
+        {
+          "id": "1409",
+          "url": "https://videos.footballia.net/uploads/video/source_file/1409/1996_River_Plate_-_Am_rica_Cali.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "1409",
+          "seconds": 923,
+          "player": "Crespo",
+          "base": 6,
+          "minute": 6
+        },
+        {
+          "side": "home",
+          "mediaId": "1409",
+          "seconds": 4250,
+          "player": "Crespo",
+          "base": 59,
+          "minute": 59
+        }
+      ]
+    },
+    {
+      "id": "3889115",
+      "group": "River",
+      "page": "https://footballia.eu/matches/river-plate-boca-juniors",
+      "reverse": false,
+      "expected": 2,
+      "parts": [
+        {
+          "id": "721",
+          "url": "https://videos.footballia.net/uploads/video/source_file/721/1997-98_River_-_Boca_-_1.mp4"
+        },
+        {
+          "id": "722",
+          "url": "https://videos.footballia.net/uploads/video/source_file/722/1997-98_River_-_Boca_-_2.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "721",
+          "seconds": 2958,
+          "player": "Berti",
+          "base": 40,
+          "minute": 40
+        },
+        {
+          "side": "away",
+          "mediaId": "722",
+          "seconds": 199,
+          "player": "Toresani",
+          "base": 48,
+          "minute": 48
+        },
+        {
+          "side": "away",
+          "mediaId": "722",
+          "seconds": 1355,
+          "player": "Palermo",
+          "base": 67,
+          "minute": 67
+        }
+      ]
+    },
+    {
+      "id": "arg-11f117b28e463dff82e1",
+      "group": "River",
+      "page": "https://footballia.eu/matches/juventus-fc-river-plate",
+      "reverse": false,
+      "expected": 2,
+      "parts": [
+        {
+          "id": "49166",
+          "url": "https://videos.footballia.net/uploads/video/source_file/49166/1996JuvRiv_1st.mp4"
+        },
+        {
+          "id": "49167",
+          "url": "https://videos.footballia.net/uploads/video/source_file/49167/1996JuvRiv_2nd.mp4"
+        }
+      ],
+      "refs": [
+        {
+          "side": "home",
+          "mediaId": "49167",
+          "seconds": 2186,
+          "player": "Del Piero",
+          "base": 82,
+          "minute": 82
+        }
+      ]
+    }
+  ],
+  "pending": []
+}
