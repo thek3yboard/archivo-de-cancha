@@ -7,7 +7,7 @@ import refresh from 'eslint-plugin-react-refresh';
 export default tseslint.config(
   { ignores: ['dist', 'node_modules', '.pnpm-store'] },
   {
-    files: ['*.js', '{scripts,server}/**/*.mjs'],
+    files: ['*.js', '{api,scripts,server}/**/*.mjs'],
     ...js.configs.recommended,
     languageOptions: { globals: globals.node },
   },

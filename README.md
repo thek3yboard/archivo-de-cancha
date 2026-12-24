@@ -89,3 +89,11 @@ La vista **Resumen** calcula sus estadísticas con los partidos del catálogo qu
 Para retomar la revisión de las fichas vinculadas, ejecutá `node scripts/import-footballia-details.mjs`. El importador guarda por tandas y omite las fichas procesadas. Cuando completa la revisión, `node scripts/import-footballia-priority.mjs` incorpora fichas de las cinco competiciones priorizadas, con enlaces a sus páginas públicas y evitando duplicados por ficha o cruce y fecha.
 
 `node scripts/import-superclasico-events.mjs` busca fichas de los Boca–River con grabación vinculada y agrega tarjetas y cambios con minuto y fuente publicados.
+
+## Despliegue privado en Vercel
+
+Importá el repositorio como proyecto de Vercel y dejá la raíz del proyecto en el directorio principal. `vercel.json` configura Vite, `npm run build` y la salida en `dist`. La función Node `api/replay/references.mjs` expone las referencias de video bajo la misma ruta que usa el servidor local.
+
+Para restringir el acceso, elegí **Deployment Protection → All Deployments → Vercel Authentication**. La configuración predeterminada del equipo permite activar esta protección antes de importar el proyecto. [Protección de despliegues](https://vercel.com/docs/deployment-protection)
+
+El despliegue incluye los JSON del catálogo versionados en Git. Subí las tandas nuevas para publicarlas con el próximo despliegue. Las grabaciones que se agregan manualmente quedan en el navegador y se vinculan por separado en cada dominio.
